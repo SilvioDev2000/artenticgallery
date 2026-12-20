@@ -10,6 +10,7 @@ const manrope = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700
 const firaCode = Fira_Code({ subsets: ['latin'], weight: ['500'], variable: '--font-fira-code' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://human-art-gallery.netlify.app'),
   title: { default: 'Human Art Gallery — Arte sem IA generativa', template: '%s · Human Art Gallery' },
   description:
     'Galeria de obras 100% humanas, certificadas por curadoria com hash SHA-256, QR Code de autenticidade e classificação etária.',
@@ -21,6 +22,23 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   formatDetection: { telephone: false },
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: 'Human Art Gallery',
+    title: 'Human Art Gallery — Arte sem IA generativa',
+    description:
+      'Galeria de obras 100% humanas, certificadas por curadoria com hash SHA-256, QR Code de autenticidade e classificação etária.',
+    images: [{ url: '/icon-512x512.png', width: 512, height: 512, alt: 'Human Art Gallery' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Human Art Gallery — Arte sem IA generativa',
+    description:
+      'Galeria de obras 100% humanas, certificadas por curadoria com hash SHA-256 e QR Code de autenticidade.',
+    images: ['/icon-512x512.png'],
+  },
+  robots: { index: true, follow: true },
 }
 
 export const viewport: Viewport = {
